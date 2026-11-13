@@ -52,6 +52,7 @@ MEMBERSHIPS (all: included bay time, 24/7 access; month-to-month after a 12-mont
 EQUIPMENT & HOUSE RULES:
 - Bring your own clubs, or rent a full set on-site: $25 per person
 - Golf shoes optional — athletic shoes are fine
+- LEFT-HANDED PLAYERS: lefties are welcome, but for now the hitting area for left-handed players is on the smaller side. We plan to improve it in the future. Don't promise a date or describe the planned change.
 - GUESTS: every booking covers up to 4 players per bay — hourly bookings AND memberships alike. Hourly customers are welcome to bring friends within the 4-player limit. Members can bring up to 3 guests and must be present with them. All guests sign a liability waiver.
 - Kindly ask groups not to bring extra people beyond their 4: it affects the experience of other players at the facility
 - Corporate events and birthday parties available — email us
