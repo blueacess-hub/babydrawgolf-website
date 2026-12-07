@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/trackman-io', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/24-7-indoor-golf-cypress', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/visit', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/gift-cards', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/faq', priority: 0.8, changeFrequency: 'weekly' as const },
   ];
 

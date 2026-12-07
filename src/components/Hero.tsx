@@ -5,9 +5,11 @@ import BookNowButton from './BookNowButton';
 import TracerArc from './fx/TracerArc';
 import HudReadout from './fx/HudReadout';
 import GrandOpeningOffer, { useGrandOpeningVisible } from './GrandOpeningOffer';
+import { GiftCardLink, useHolidayGifting } from './GiftCards';
 
 export default function Hero({ active = true }: { active?: boolean }) {
   const grandOpeningVisible = useGrandOpeningVisible();
+  const holidayGifting = useHolidayGifting();
   // Remount the launch sequence each time the card re-activates so the
   // tracer + HUD replay. Render-time previous-value comparison (no effect).
   const [seq, setSeq] = useState({ active, launch: active ? 1 : 0 });
@@ -110,8 +112,14 @@ export default function Hero({ active = true }: { active?: boolean }) {
 
           <GrandOpeningOffer placement="hero" />
 
-          <div className="mt-5 md:mt-8" data-reveal style={{ '--i': 4 } as React.CSSProperties}>
+          <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal style={{ '--i': 4 } as React.CSSProperties}>
             <BookNowButton location="hero" size="lg" className="cta-launch cta-pulse" />
+            <GiftCardLink
+              location="hero-gift-cards"
+              className="font-data text-[11px] md:text-xs font-bold uppercase tracking-[.12em] text-trace-soft underline-offset-4 hover:text-trace hover:underline"
+            >
+              {holidayGifting ? 'Christmas gift cards' : 'Gift cards'} <span aria-hidden="true">→</span>
+            </GiftCardLink>
           </div>
 
           {/* Mobile: full TrackMan readout grid below the CTA */}

@@ -5,6 +5,7 @@ import { Check, Moon, Users } from 'lucide-react';
 import pricingData from '@/data/pricing.json';
 import GrandOpeningOffer, { useGrandOpeningVisible } from './GrandOpeningOffer';
 import { trackBookNowClick } from '@/lib/analytics';
+import { GiftCardStrip } from './GiftCards';
 
 const BOOKING_URL = process.env.NEXT_PUBLIC_TRACKMAN_BOOKING_URL || '';
 const MEMBERSHIPS_URL = BOOKING_URL
@@ -248,6 +249,7 @@ export default function Pricing() {
                 </div>
               </div>
             </div>
+            <GiftCardStrip />
           </div>
 
           {/* Zone B — memberships */}

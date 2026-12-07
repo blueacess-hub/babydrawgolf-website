@@ -1,0 +1,17 @@
+{
+  "url": "https://booking.trackmangolf.com/venues/baby-draw-golf/topups",
+  "redeemUrl": "https://booking.trackmangolf.com/account",
+  "holidayEndsAt": "2026-12-26T00:00:00-06:00",
+  "cards": [
+    {
+      "name": "Off-Peak Hour",
+      "price": 40,
+      "covers": "One hour Mon–Fri 6am–4pm, or any time midnight–6am."
+    },
+    {
+      "name": "Peak Hour",
+      "price": 62,
+      "covers": "One hour any time, including Friday nights and weekends."
+    }
+  ]
+}

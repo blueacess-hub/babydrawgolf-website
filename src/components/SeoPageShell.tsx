@@ -10,6 +10,7 @@ const seoLinks = [
   { href: '/trackman-io', label: 'TrackMan iO' },
   { href: '/24-7-indoor-golf-cypress', label: '24/7 Golf' },
   { href: '/visit', label: 'Visit' },
+  { href: '/gift-cards', label: 'Gift Cards' },
   { href: '/faq', label: 'FAQ' },
 ];
 
@@ -17,11 +18,13 @@ export default function SeoPageShell({
   eyebrow,
   title,
   intro,
+  cta,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
+  cta?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -65,15 +68,16 @@ export default function SeoPageShell({
             <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,7vw,5.25rem)] leading-[.98]">{title}</h1>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-ink-body md:text-xl">{intro}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <BookNowButton location="seo-hero" size="lg" />
-              <a
+              {cta}
+              <BookNowButton location="seo-hero" size="lg" variant={cta ? 'outline' : 'primary'} />
+              {!cta && <a
                 href="https://booking.trackmangolf.com/venues/baby-draw-golf/memberships"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-btn border border-[rgba(69,240,166,.45)] px-7 py-3.5 font-data text-[12px] font-bold uppercase tracking-[.08em] text-trace-soft transition-colors hover:bg-[rgba(69,240,166,.08)]"
               >
                 View Memberships
-              </a>
+              </a>}
             </div>
           </div>
         </section>

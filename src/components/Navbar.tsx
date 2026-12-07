@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Gift, Menu, X } from 'lucide-react';
 import siteData from '@/data/site.json';
 import BookNowButton from './BookNowButton';
+import { GiftCardLink } from './GiftCards';
 import InstagramIcon from './InstagramIcon';
 import Logo from './Logo';
 
@@ -94,6 +95,13 @@ export default function Navbar({ activeSection }: { activeSection?: string }) {
                 />
               </button>
             ))}
+            <GiftCardLink
+              location="nav-gift-cards"
+              className="flex items-center gap-1.5 whitespace-nowrap font-data text-[11px] xl:text-[12px] font-medium uppercase tracking-[.12em] text-trace-soft hover:text-trace transition-colors p-1 xl:py-1 xl:px-0"
+            >
+              <Gift className="w-[18px] h-[18px] xl:w-3.5 xl:h-3.5" aria-hidden="true" />
+              <span className="sr-only xl:not-sr-only">Gift Cards</span>
+            </GiftCardLink>
             <a
               href={siteData.social.instagram}
               target="_blank"
@@ -134,6 +142,13 @@ export default function Navbar({ activeSection }: { activeSection?: string }) {
                 {link.label}
               </button>
             ))}
+            <GiftCardLink
+              location="nav-mobile-gift-cards"
+              className="flex items-center gap-2 font-data text-base font-medium uppercase tracking-[.12em] text-trace-soft hover:text-trace transition-colors"
+            >
+              <Gift className="w-5 h-5" aria-hidden="true" />
+              Gift Cards
+            </GiftCardLink>
             <a
               href={siteData.social.instagram}
               target="_blank"

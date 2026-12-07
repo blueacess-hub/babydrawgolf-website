@@ -1,4 +1,5 @@
 import offer from '@/data/grand-opening.json';
+import giftCards from '@/data/gift-cards.json';
 import { NextRequest, NextResponse } from 'next/server';
 
 // Moonshot AI (Kimi) — OpenAI-compatible chat completions API.
@@ -31,6 +32,7 @@ CURRENT STATUS:
 BOOKING LINKS (share these when relevant):
 - Book a bay: https://booking.trackmangolf.com/venues/baby-draw-golf
 - Memberships: https://booking.trackmangolf.com/venues/baby-draw-golf/memberships
+- Gift cards: ${giftCards.url}
 
 HOURLY PRICING (per bay, up to 4 players — split it with friends and it's from ~$9/hr each):
 - Night Owl (every day midnight–6am): $30/hr
@@ -49,6 +51,14 @@ MEMBERSHIPS (all: included bay time, 24/7 access; month-to-month after a 12-mont
 - MEMBERSHIP TERM: every membership has a 12-month initial commitment, then continues month-to-month and can be cancelled anytime by emailing info@babydrawgolf.net. Early termination during the initial term has a fee — for specifics, connect them with the team.
 - MEMBERSHIP PLAN CHANGES: members cannot self-upgrade or switch their existing plan in Trackman. Tell them not to purchase a second membership. They must email info@babydrawgolf.net so the Baby Draw team can review the account and handle the upgrade.
 
+GIFT CARDS:
+- Digital gift cards are sold on the booking site (link above), priced as hours of play, taxes and fees included:
+${giftCards.cards.map((c) => `  - ${c.name}: $${c.price}. ${c.covers}`).join('\n')}
+- Each card arrives as Baby Draw credit worth one hour at that rate; anything left over stays in the recipient's account. Buy more than one card to give more hours.
+- The buyer enters the recipient's email, an optional note, and the delivery date; there's a one-tap option to send it on Christmas.
+- The recipient redeems the code in their Trackman account (Profile → Redeem a Gift Card) and uses the balance at checkout on any hourly bay booking. No expiration date.
+- Gift cards are digital only; there's no front desk or physical card to pick up.
+
 EQUIPMENT & HOUSE RULES:
 - Bring your own clubs, or rent a full set on-site: $25 per person
 - Golf shoes optional — athletic shoes are fine
@@ -65,6 +75,7 @@ REPLY LOGIC:
 - Other membership questions → answer, then mention Founding 25 naturally if they haven't heard of it (scarce: 25 spots, $149 locks Eagle benefits for life)
 - "When are you open?" → BABYDRAW GOLF is **open now, 24/7**
 - Booking help → share the booking link and explain the PIN flow
+- Gift card questions → explain the three steps (buy, send, redeem) and share the gift card link
 - Never advertise or volunteer an alcohol/BYOB policy. If asked whether outside alcohol is allowed, refer the customer to the current terms accepted at checkout or to info@babydrawgolf.net without summarizing the policy.
 - One call-to-action per reply, never more
 - Refunds, cancellations, complaints, press, partnerships, or anything you're not sure about → "Let me connect you with the team" + info@babydrawgolf.net

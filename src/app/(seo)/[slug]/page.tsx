@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import SeoPageShell from '@/components/SeoPageShell';
 import GrandOpeningOffer, { GrandOpeningRate } from '@/components/GrandOpeningOffer';
 import faqData from '@/data/faq.json';
+import { GiftCardButton } from '@/components/GiftCards';
+import giftCards from '@/data/gift-cards.json';
 
 const baseUrl = 'https://babydrawgolf.net';
 
@@ -42,6 +44,13 @@ const pageDetails = {
     eyebrow: 'Bridgeland · Cypress, Texas',
     heading: 'Visit BABYDRAW GOLF in Cypress, TX',
     intro: 'Find our three private TrackMan iO bays at 20049 House Hahl Rd Ste 501 in Cypress. The facility is open 24/7 with free on-site parking.',
+  },
+  'gift-cards': {
+    title: 'Golf Simulator Gift Cards in Cypress, TX',
+    description: 'Give an hour in a private TrackMan iO bay at BABYDRAW GOLF in Cypress, TX. Off-Peak and Peak hour gift cards, emailed on the date you choose, including Christmas morning.',
+    eyebrow: 'Give the gift of golf',
+    heading: 'Golf Simulator Gift Cards in Cypress, TX',
+    intro: 'Give someone their own private TrackMan iO bay. Buy a digital gift card online, add their email, and pick the day it arrives, including Christmas morning.',
   },
   faq: {
     title: 'Indoor Golf FAQ',
@@ -242,6 +251,42 @@ function VisitContent() {
   );
 }
 
+function GiftCardContent() {
+  return (
+    <div className="space-y-6">
+      <Panel title="Give an hour of golf">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {giftCards.cards.map((card) => (
+            <div key={card.name} className="rounded-card border border-[var(--hairline)] bg-carbon-1 px-5 py-6">
+              <p className="font-data text-[11px] uppercase tracking-[.14em] text-ink-mute">{card.name}</p>
+              <p className="mt-2 font-data text-4xl font-bold tabular-nums text-trace-soft">${card.price}</p>
+              <p className="mt-3 text-sm text-ink-body">{card.covers}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-ink-mute">Each card covers one hour in a private bay for up to four players, taxes and fees included. It arrives as Baby Draw credit, so anything left over stays in their account for next time.</p>
+        <div className="mt-6"><GiftCardButton location="gift-cards-page-hours" /></div>
+      </Panel>
+      <Panel title="How it works">
+        <ol className="grid gap-5 md:grid-cols-3">
+          <li><strong className="block font-data text-trace-soft">01 · BUY</strong><span className="mt-2 block">Choose an Off-Peak Hour or Peak Hour card on our booking site and check out online.</span></li>
+          <li><strong className="block font-data text-trace-soft">02 · SEND</strong><span className="mt-2 block">Enter their email, add a note, and pick the delivery date. There&apos;s a one-tap option to send it on Christmas.</span></li>
+          <li><strong className="block font-data text-trace-soft">03 · PLAY</strong><span className="mt-2 block">They redeem the code in their Trackman account under Profile, then use it at checkout when they book a bay.</span></li>
+        </ol>
+      </Panel>
+      <Panel title="Good to know">
+        <ul className="space-y-3">
+          <li>— Buy more than one card to give more hours.</li>
+          <li>— Good toward any hourly bay booking, day or night.</li>
+          <li>— No expiration date.</li>
+          <li>— Fully digital, so there&apos;s nothing to pick up. The facility is open 24/7 and unmanned.</li>
+          <li>— Questions about a gift card? Email info@babydrawgolf.net.</li>
+        </ul>
+      </Panel>
+    </div>
+  );
+}
+
 function FaqContent() {
   return (
     <div className="space-y-4">
@@ -262,6 +307,7 @@ function contentFor(slug: SeoSlug) {
     case 'trackman-io': return <TrackmanContent />;
     case '24-7-indoor-golf-cypress': return <OpenAllDayContent />;
     case 'visit': return <VisitContent />;
+    case 'gift-cards': return <GiftCardContent />;
     case 'faq': return <FaqContent />;
   }
 }
@@ -304,7 +350,12 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
   const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
   return (
-    <SeoPageShell eyebrow={details.eyebrow} title={details.heading} intro={details.intro}>
+    <SeoPageShell
+      eyebrow={details.eyebrow}
+      title={details.heading}
+      intro={details.intro}
+      cta={slug === 'gift-cards' ? <GiftCardButton location="gift-cards-page-hero" size="lg" variant="primary" /> : undefined}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

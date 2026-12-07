@@ -13,6 +13,7 @@ const localPages = [
   { href: '/trackman-io', label: 'TrackMan iO' },
   { href: '/24-7-indoor-golf-cypress', label: '24/7 Golf' },
   { href: '/visit', label: 'Visit' },
+  { href: '/gift-cards', label: 'Gift Cards' },
   { href: '/faq', label: 'FAQ' },
 ];
 
