@@ -1,0 +1,30 @@
+{
+  "pickup": "Monday or Tuesday, Dec 21–22",
+  "chooseBy": "Sunday, Dec 20",
+  "sizes": [
+    {
+      "value": "Men's M, left hand",
+      "label": "Men's M",
+      "hand": "Left hand"
+    },
+    {
+      "value": "Men's L, left hand",
+      "label": "Men's L",
+      "hand": "Left hand"
+    },
+    {
+      "value": "Men's XL, left hand",
+      "label": "Men's XL",
+      "hand": "Left hand"
+    }
+  ],
+  "googleForm": {
+    "action": "https://docs.google.com/forms/d/e/1FAIpQLSd75l0Mag2_TMTvOCkS1yjF4vSEeXtT-U5siNA4Xd01kiaajQ/formResponse",
+    "entries": {
+      "name": "entry.839014357",
+      "size": "entry.2044074142",
+      "code": "entry.2118355304"
+    },
+    "confirmation": "Thanks, we got your size"
+  }
+}
