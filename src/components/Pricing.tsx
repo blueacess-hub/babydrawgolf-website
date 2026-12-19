@@ -266,6 +266,26 @@ export default function Pricing() {
                 <strong className="text-ink">Designed to stay uncrowded.</strong> Membership is capped — once it&apos;s full, public bookings close and bays are reserved for members.
               </p>
             </div>
+            {/* Founding 25 — all 25 spots taken; shown but not selectable */}
+            <div
+              className="mb-3 rounded-card border border-[var(--hairline)] bg-[rgba(255,255,255,.02)] px-4 md:px-6 py-3"
+              data-reveal
+              style={{ '--i': 1 } as React.CSSProperties}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-data text-[10px] md:text-[11px] font-medium tracking-[.18em] text-ink-mute uppercase">
+                    Founding 25 — Not Available
+                  </p>
+                  <p className="mt-1 text-xs md:text-[13px] text-ink-body font-normal">
+                    <strong className="text-ink">We&apos;re full.</strong> All 25 Founding spots are taken.
+                  </p>
+                </div>
+                <p className="shrink-0 font-data font-bold tabular-nums text-ink-mute text-[24px] md:text-[28px] leading-none">
+                  $149<span className="text-[11px] md:text-xs font-medium">/mo</span>
+                </p>
+              </div>
+            </div>
             <div className="space-y-3">
               {memberships.map((m, i) => (
                 <MembershipCard
