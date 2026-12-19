@@ -133,14 +133,8 @@ export default function Pricing() {
   const selectedRateDetails = selectedRate === 'Night Owl'
     ? { tier: 'Night Owl', price: '$30', unit: '/hr' }
     : pricingData.find((tier) => tier.tier === selectedRate);
-  const selectedMembershipDetails = selectedMembership === 'Founding 25'
-    ? { tier: 'Founding 25', price: '$149', unit: '/mo' }
-    : memberships.find((membership) => membership.tier === selectedMembership);
-  const membershipHref = selectedMembershipDetails
-    ? MEMBERSHIPS_URL || (selectedMembershipDetails.tier === 'Founding 25'
-      ? `mailto:${'info@babydrawgolf.net'}?subject=${encodeURIComponent('Founding 25 — claim my spot')}`
-      : '')
-    : '';
+  const selectedMembershipDetails = memberships.find((membership) => membership.tier === selectedMembership);
+  const membershipHref = selectedMembershipDetails ? MEMBERSHIPS_URL : '';
 
   return (
     <section className="relative min-h-full flex flex-col justify-center pt-16 md:pt-20 pb-20 md:pb-24 carbon-weave">
@@ -272,37 +266,6 @@ export default function Pricing() {
                 <strong className="text-ink">Designed to stay uncrowded.</strong> Membership is capped — once it&apos;s full, public bookings close and bays are reserved for members.
               </p>
             </div>
-            {/* Founding 25 — limited charter offer */}
-            <button
-              type="button"
-              onClick={() => setSelectedMembership('Founding 25')}
-              aria-pressed={selectedMembership === 'Founding 25'}
-              aria-label="Select Founding 25 membership"
-              className="membership-choice conic-ring relative block w-full text-left bg-[rgba(69,240,166,.07)] border border-[rgba(69,240,166,.35)] rounded-card px-4 md:px-6 py-3 mb-3 transition-all duration-300 hover:bg-[rgba(69,240,166,.11)]"
-              data-reveal
-              style={{ '--i': 1 } as React.CSSProperties}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <SelectionMark />
-                  <div>
-                    <p className="font-data text-[10px] md:text-[11px] font-medium tracking-[.18em] text-trace uppercase">
-                      Founding 25 — Limited Availability
-                    </p>
-                    <p className="mt-1 text-xs md:text-[13px] text-ink-body font-normal">
-                      Eagle benefits with a <strong className="text-ink">$149 rate locked for life</strong> while your membership stays active. Limited to the first 25 members.
-                    </p>
-                  </div>
-                </div>
-                <p className="shrink-0 font-data font-bold tabular-nums text-trace text-[24px] md:text-[28px] leading-none">
-                  $149<span className="text-[11px] md:text-xs font-medium text-ink-mute">/mo</span>
-                </p>
-              </div>
-              <p className="mt-1.5 font-data text-[10px] md:text-[11px] text-trace-soft">
-                Select Founding 25
-              </p>
-            </button>
-
             <div className="space-y-3">
               {memberships.map((m, i) => (
                 <MembershipCard

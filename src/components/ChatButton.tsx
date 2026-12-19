@@ -15,7 +15,6 @@ function genSessionId() {
 const quickReplies = [
   '🚀 When do you open?',
   '📅 What are your prices?',
-  '⭐ What is Founding 25?',
   '🏌️ Do you have clubs to rent?',
   '🎉 Can I book for a group?',
 ];

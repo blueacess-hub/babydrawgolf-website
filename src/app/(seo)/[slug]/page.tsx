@@ -19,7 +19,7 @@ const pageDetails = {
   },
   memberships: {
     title: 'Indoor Golf Memberships in Cypress, TX',
-    description: 'Compare BABYDRAW GOLF Birdie, Founding 25, Eagle, and Ace memberships with 24/7 access to private Trackman iO bays in Cypress.',
+    description: 'Compare BABYDRAW GOLF Birdie, Eagle, and Ace memberships with 24/7 access to private Trackman iO bays in Cypress.',
     eyebrow: '24/7 member access',
     heading: 'Indoor Golf Memberships in Cypress, TX',
     intro: 'Choose monthly included hours or unlimited play. Membership is capped to protect bay availability, and every plan includes 24/7 access.',
@@ -150,7 +150,6 @@ function PricingContent() {
 function MembershipContent() {
   const plans = [
     ['Birdie', '$99/mo', '8 hours/month', '$30/hr additional'],
-    ['Founding 25', '$149/mo', '15 hours/month', 'Rate locked while active; first 25 members'],
     ['Eagle', '$179/mo', '15 hours/month', '$30/hr additional'],
     ['Ace', '$249/mo', 'Unlimited', 'Sessions up to 3 hours; capped at 15 members'],
   ];
@@ -178,7 +177,7 @@ function MembershipContent() {
       </Panel>
       <Panel title="How member booking works">
         <ul className="space-y-3">
-          <li>— Birdie, Eagle, and Founding 25 members book Member Bay Time in 1–6 hour sessions.</li>
+          <li>— Birdie and Eagle members book Member Bay Time in 1–6 hour sessions.</li>
           <li>— Ace members book Ace Unlimited in 1–3 hour sessions.</li>
           <li>— Every membership holds one active upcoming booking at a time.</li>
           <li>— Plans have a 12-month initial term, then continue month-to-month.</li>
